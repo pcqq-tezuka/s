@@ -27,6 +27,18 @@
     "code": "ipconfig /flushdns"
   },
   {
+    "name": "バッテリーの容量・劣化を確認",
+    "shell": "ps",
+    "note": "設計容量・満充電容量・健全度・電圧を表示。電圧7.2V前後=2セル、14.4V前後=4セル。",
+    "code": "$s=Get-CimInstance -Namespace root\\wmi BatteryStaticData; $f=Get-CimInstance -Namespace root\\wmi BatteryFullChargedCapacity\n[pscustomobject]@{名前=$s.DeviceName; メーカー=$s.ManufactureName; 設計Wh=$s.DesignedCapacity/1000; 満充電Wh=$f.FullChargedCapacity/1000; 健全度=('{0:P0}' -f ($f.FullChargedCapacity/$s.DesignedCapacity)); 電圧V=$s.DesignedVoltage/1000} | fl"
+  },
+  {
+    "name": "バッテリーレポートを表示",
+    "shell": "cmd",
+    "note": "powercfgの詳細レポート（容量の推移・使用履歴）をブラウザで開く。",
+    "code": "powercfg /batteryreport /output \"%TEMP%\\battery.html\" && start \"\" \"%TEMP%\\battery.html\""
+  },
+  {
     "name": "コマンド集を更新 (sリポジトリ)",
     "shell": "ps",
     "note": "自分のPC用。list.jsonや.ps1を編集したらこれ。反映まで数分かかることあり。",
