@@ -29,8 +29,8 @@
   {
     "name": "バッテリーの容量・劣化を確認",
     "shell": "ps",
-    "note": "設計容量・満充電容量・健全度・電圧を表示。電圧7.2V前後=2セル、14.4V前後=4セル。",
-    "code": "$s=Get-CimInstance -Namespace root\\wmi BatteryStaticData; $f=Get-CimInstance -Namespace root\\wmi BatteryFullChargedCapacity\n[pscustomobject]@{名前=$s.DeviceName; メーカー=$s.ManufactureName; 設計Wh=$s.DesignedCapacity/1000; 満充電Wh=$f.FullChargedCapacity/1000; 健全度=('{0:P0}' -f ($f.FullChargedCapacity/$s.DesignedCapacity)); 電圧V=$s.DesignedVoltage/1000} | fl"
+    "note": "設計容量・満充電容量・健全度・充放電回数・現在電圧を表示。電圧7〜8.7V=2セル、14〜17V=4セル。",
+    "code": "$x=\"$env:TEMP\\b.xml\"; powercfg /batteryreport /xml /output $x | Out-Null; $d=New-Object xml; $d.Load($x)\n$b=@($d.BatteryReport.Batteries.Battery)[0]; $v=(Get-CimInstance -Namespace root\\wmi BatteryStatus -EA 0 | select -First 1).Voltage\n[pscustomobject]@{名前=$b.Id; メーカー=$b.Manufacturer; 設計Wh=[int]$b.DesignCapacity/1000; 満充電Wh=[int]$b.FullChargeCapacity/1000; 健全度='{0:P0}' -f ([int]$b.FullChargeCapacity/[int]$b.DesignCapacity); 充放電回数=$b.CycleCount; 電圧V=$v/1000} | fl"
   },
   {
     "name": "バッテリーレポートを表示",
