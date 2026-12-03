@@ -27,6 +27,13 @@
     "code": "ipconfig /flushdns"
   },
   {
+    "name": "印刷キューを強制クリア (スプーラー再起動)",
+    "shell": "cmd",
+    "admin": true,
+    "note": "印刷キューが消えない・詰まった時。スプーラー停止→溜まったジョブ削除→再開。",
+    "code": "net stop spooler\ndel /q /f %systemroot%\\System32\\spool\\PRINTERS\\*\nnet start spooler"
+  },
+  {
     "name": "バッテリーの容量・劣化を確認",
     "shell": "ps",
     "note": "設計容量・満充電容量・健全度・充放電回数・現在電圧を表示。電圧7〜8.7V=2セル、14〜17V=4セル。",
