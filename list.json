@@ -34,6 +34,12 @@
     "code": "net stop spooler\ndel /q /f %systemroot%\\System32\\spool\\PRINTERS\\*\nnet start spooler"
   },
   {
+    "name": "プリンターとポートの対応を一覧表示",
+    "shell": "ps",
+    "note": "印刷できない時の最初の一手。上=各プリンターの向き先ポートとドライバ、下=IP指定ポートの宛先IP。下が空ならWSD/USB接続なので正常。",
+    "code": "Get-Printer | ft Name,PortName,DriverName -AutoSize\nGet-PrinterPort | ? PrinterHostAddress | ft Name,PrinterHostAddress,PortNumber"
+  },
+  {
     "name": "バッテリーの容量・劣化を確認",
     "shell": "ps",
     "note": "設計容量・満充電容量・健全度・充放電回数・現在電圧を表示。電圧7〜8.7V=2セル、14〜17V=4セル。",
