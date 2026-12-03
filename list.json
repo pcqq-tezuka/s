@@ -40,6 +40,18 @@
     "code": "Get-Printer | ft Name,PortName,DriverName -AutoSize\nGet-PrinterPort | ? PrinterHostAddress | ft Name,PrinterHostAddress,PortNumber"
   },
   {
+    "name": "同じセグメントの機器を洗い出す (自動判定)",
+    "shell": "ps",
+    "note": "PCのIPから/24を自動判定→全IPにping→ARP一覧。対象セグメントが最初に表示されるので確認。/24前提。所要30秒ほど。",
+    "code": "$ip=(Get-NetIPConfiguration | ? IPv4DefaultGateway | select -First 1).IPv4Address.IPAddress\n$n=$ip -replace '\\.\\d+$',''; \"対象: $n.0/24\"\n1..254 | % { ping -n 1 -w 100 \"$n.$_\" > $null }\narp -a -N $ip"
+  },
+  {
+    "name": "同じセグメントの機器を洗い出す (cmd版)",
+    "shell": "cmd",
+    "note": "192.168.11 の部分を ipconfig で確認したセグメントに書き換えてから実行。書き換え忘れると全滅して「誰もいない」と誤認するので注意。",
+    "code": "for /L %i in (1,1,254) do @ping -n 1 -w 100 192.168.11.%i >nul\narp -a"
+  },
+  {
     "name": "バッテリーの容量・劣化を確認",
     "shell": "ps",
     "note": "設計容量・満充電容量・健全度・充放電回数・現在電圧を表示。電圧7〜8.7V=2セル、14〜17V=4セル。",
